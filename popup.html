@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      width: 240px;
+      margin: 0;
+      padding: 14px 16px 16px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-size: 13px;
+    }
+    h1 {
+      font-size: 14px;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .swatch {
+      width: 16px; height: 16px; border-radius: 4px;
+      background: #fb542b; display: inline-block;
+    }
+    label { display: block; margin-bottom: 6px; font-weight: 600; }
+    .row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    input[type="range"] { flex: 1; }
+    #pctValue {
+      min-width: 38px; text-align: right; font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+    .preview {
+      border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+      border-radius: 6px; padding: 8px 10px; margin-bottom: 14px;
+      line-height: 1.5; min-height: 1.5em;
+    }
+    button {
+      width: 100%; padding: 9px; border: 0; border-radius: 6px;
+      background: #fb542b; color: #fff; font-weight: 700; font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover { background: #e0461f; }
+    .hint { margin-top: 10px; color: color-mix(in srgb, currentColor 55%, transparent); font-size: 11px; }
+  </style>
+</head>
+<body>
+  <h1><span class="swatch"></span> Bionic Reader</h1>
+
+  <label for="pct">Bold strength</label>
+  <div class="row">
+    <input type="range" id="pct" min="20" max="80" step="5" value="45" />
+    <span id="pctValue">45%</span>
+  </div>
+
+  <label for="dim">Rest-of-word visibility</label>
+  <div class="row">
+    <input type="range" id="dim" min="30" max="100" step="5" value="60" />
+    <span id="dimValue">60%</span>
+  </div>
+
+  <div class="preview" id="preview"></div>
+
+  <button id="toggle">Toggle on this page</button>
+  <div class="hint">Changing the strength re-applies it live if it's already on.</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
